@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Valentine Link</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="panel">
+      <span class="pill">Link Ready</span>
+      <h1>Your link is ready</h1>
+      <p class="meta">To: <b>{{ to_name }}</b> | From: <b>{{ from_name }}</b></p>
+      <p class="subtitle">Share it and let the Valentine moment begin.</p>
+
+      <p class="link-box">
+        <input type="url" value="{{ link }}" readonly />
+      </p>
+
+      <div class="button-row">
+        <a class="btn btn-primary" href="{{ link }}">Open the card</a>
+        <a class="btn btn-secondary" href="/create">Make another</a>
+      </div>
+    </main>
+  </body>
+</html>

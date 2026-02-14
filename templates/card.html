@@ -1,0 +1,45 @@
+<!doctype html>
+<html class="card-page-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Valentine Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body class="card-page">
+    <main class="panel">
+      {% if expired %}
+        <span class="pill">Link Expired</span>
+        <h1>Ah no</h1>
+        <p class="subtitle">This Valentine link has expired.</p>
+        <div class="button-row">
+          <a class="btn btn-secondary" href="/create">Make a new one</a>
+        </div>
+      {% else %}
+        <span class="pill">Valentine Card</span>
+        <h1>Hi {{ to_name }}</h1>
+
+        <div id="card">
+          <h2 id="q"></h2>
+          <div id="buttons" class="button-row">
+            <div class="grow-wrap">
+              <button id="yes" class="btn-primary" type="button">Yes</button>
+            </div>
+            <button id="no" class="btn-danger" type="button">No</button>
+          </div>
+        </div>
+
+        <a id="create-another" class="corner-link" href="/create" hidden>Create another link</a>
+
+        <script id="card-data" type="application/json">{{ {"questions": questions}|tojson }}</script>
+        <script src="{{ url_for('static', filename='card.js', v='20260211d') }}" defer></script>
+      {% endif %}
+    </main>
+  </body>
+</html>

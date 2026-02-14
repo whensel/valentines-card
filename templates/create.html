@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create Valentine Link</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="panel">
+      <span class="pill">Valentine Generator</span>
+      <h1>Create your Valentine link</h1>
+      <p class="subtitle">A fun way to ask your sweetheart to be your Valentine!</p>
+
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+
+      <form method="POST" action="/create">
+        <label>
+          Recipient name
+          <input type="text" name="to_name" value="{{ to_name or '' }}" />
+        </label>
+        <label>
+          Your name
+          <input type="text" name="from_name" value="{{ from_name or '' }}" />
+        </label>
+        <div class="button-row">
+          <button class="btn-primary" type="submit">Generate link</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
